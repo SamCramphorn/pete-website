@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peter Lewins — Retro Console Repair Service Manual | Newton Aycliffe, UK</title>
+  <meta name="description" content="Board-level retro console repair, full capacitor recapping, and precision hardware mods by Peter Lewins in Newton Aycliffe, UK. 15 years electronics engineering experience.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Manual Spec Strip -->
+  <div class="doc-strip">
+    <div class="container doc-strip__inner">
+      <span>SERVICE BULLETIN // PL-DL5</span>
+      <span class="doc-strip__mid">NEWTON AYCLIFFE, COUNTY DURHAM &middot; LOCAL DROP-OFF &amp; UK POSTAL REPAIRS</span>
+      <span class="doc-strip__status"><i aria-hidden="true"></i> BENCH OPEN</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="manual-header">
+    <div class="container manual-header__inner">
+      <a href="#top" class="manual-brand">
+        <span class="manual-brand__stamp" aria-hidden="true">PL</span>
+        <span>
+          <strong>PETER LEWINS</strong>
+          <small>RETRO CONSOLE ENGINEERING &amp; MODS</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="manual-nav">INDEX</button>
+
+      <nav id="manual-nav" class="manual-nav" aria-label="Primary">
+        <a href="#plates"><span>01</span> Bench Plates</a>
+        <a href="#matrix"><span>02</span> Supported Systems</a>
+        <a href="#procedures"><span>03</span> Procedures</a>
+        <a href="#equipment"><span>04</span> Test Bench</a>
+        <a href="#jobsheet" class="manual-nav__cta">Open Job Sheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__left">
+          <div class="code-line">
+            <span>DOC. REF: RETRO-HW-UK</span>
+            <span>EST. 15 YRS BENCH EXP.</span>
+          </div>
+
+          <h1>Board-Level Retro Console Repair, Recaps &amp; Hardware Mods.</h1>
+
+          <p class="hero__intro">
+            Independent electronics engineering for vintage SEGA &amp; Nintendo hardware. Proper fault diagnosis, full capacitor replacement, and clean mod installations &mdash; handled from a fully equipped workshop in Newton Aycliffe.
+          </p>
+
+          <div class="hero__actions">
+            <a href="mailto:plewins2487@live.co.uk?subject=Retro%20Console%20Repair%20Enquiry" class="btn btn--ink">Email Peter Direct</a>
+            <a href="https://www.facebook.com/SpeedDemon2487" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Message on Facebook</a>
+          </div>
+
+          <dl class="spec-grid">
+            <div>
+              <dt>DIRECT EMAIL</dt>
+              <dd>
+                <code>plewins2487@live.co.uk</code>
+                <button type="button" class="copy-btn" data-copy="plewins2487@live.co.uk">COPY</button>
+              </dd>
+            </div>
+            <div>
+              <dt>LOCATION</dt>
+              <dd>Newton Aycliffe, UK (DL5) &middot; Tracked UK Post</dd>
+            </div>
+            <div>
+              <dt>COMPONENTS</dt>
+              <dd>Nichicon &middot; Panasonic &middot; Rubycon &middot; Sanyo</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Technical Figure Plate -->
+        <div class="figure-sheet">
+          <div class="figure-sheet__head">
+            <span id="fig-code">FIG 1.1 // PCB 837-8952</span>
+            <span class="figure-sheet__hint">CLICK PLATE TO INSPECT</span>
+          </div>
+
+          <div class="figure-sheet__frame" id="hero-frame" role="button" tabindex="0" aria-label="Inspect board photo">
+            <img id="hero-img" src="../../images/web/megacd-multibios.jpg" alt="SEGA Mega CD motherboard with region-free Multi-BIOS and fresh capacitors">
+          </div>
+
+          <div class="figure-sheet__foot">
+            <div>
+              <strong id="fig-title">SEGA Mega CD — Full Recap &amp; Region-Free Multi-BIOS</strong>
+              <p id="fig-caption">Socketed Multi-BIOS install, full electrolytic overhaul &amp; fresh Sanyo ML2016 backup battery.</p>
+            </div>
+            <div class="fig-tabs" role="tablist" aria-label="Select technical plate">
+              <button type="button" class="fig-tab is-active" role="tab" aria-selected="true"
+                data-src="../../images/web/megacd-multibios.jpg"
+                data-code="FIG 1.1 // PCB 837-8952"
+                data-title="SEGA Mega CD — Full Recap &amp; Region-Free Multi-BIOS"
+                data-caption="Socketed Multi-BIOS install, full electrolytic overhaul &amp; fresh Sanyo ML2016 backup battery.">
+                FIG 1.1
+              </button>
+              <button type="button" class="fig-tab" role="tab" aria-selected="false"
+                data-src="../../images/Nomad%20Board.jpeg"
+                data-code="FIG 1.2 // IC BD VENUS SUB"
+                data-title="SEGA Nomad — Complete SMD Capacitor Overhaul"
+                data-caption="Surface-mount capacitor replacement across the dense handheld Venus sub-board.">
+                FIG 1.2
+              </button>
+              <button type="button" class="fig-tab" role="tab" aria-selected="false"
+                data-src="../../images/web/n64-rgb.jpg"
+                data-code="FIG 1.3 // NUS-CPU-1999"
+                data-title="Nintendo 64 — Precision RGB Flex-Cable Mod"
+                data-caption="Fine-pitch RGB flex installation soldered under stereo microscope for crisp RGB SCART output.">
+                FIG 1.3
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Bench Inspection Plates -->
+    <section id="plates" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag">SECTION 01 // BENCH PHOTOGRAPHY</span>
+            <h2>Inspection Plates &amp; Completed Work</h2>
+          </div>
+          <p class="sec-note">Unedited bench shots &mdash; click any plate for full-resolution solder inspection.</p>
+        </div>
+
+        <div class="plates-grid">
+          <article class="plate">
+            <div class="plate__bar">
+              <span>PLATE A</span>
+              <span>MEGA CD // 837-8952</span>
+            </div>
+            <div class="plate__img" role="button" tabindex="0"
+              data-lightbox-src="../../images/web/megacd-multibios.jpg"
+              data-lightbox-title="PLATE A — SEGA Mega CD Recap &amp; Multi-BIOS"
+              data-lightbox-caption="Socketed region-free Multi-BIOS, full motherboard capacitor replacement, and new Sanyo battery.">
+              <img src="../../images/web/megacd-multibios.jpg" alt="SEGA Mega CD with region-free Multi-BIOS" loading="lazy">
+            </div>
+            <div class="plate__body">
+              <h3>Mega CD Multi-BIOS &amp; Recap</h3>
+              <p>Region-free socketed BIOS, full board recap &amp; rechargeable backup battery replacement.</p>
+            </div>
+          </article>
+
+          <article class="plate">
+            <div class="plate__bar">
+              <span>PLATE B</span>
+              <span>MEGA CD 1 // EXPORT</span>
+            </div>
+            <div class="plate__img" role="button" tabindex="0"
+              data-lightbox-src="../../images/mega%20cd%201%20recap.jpeg"
+              data-lightbox-title="PLATE B — SEGA Mega CD Model 1 Mainboard Recap"
+              data-lightbox-caption="Complete electrolytic and SMD capacitor replacement on an export Mega CD Model 1 mainboard.">
+              <img src="../../images/mega%20cd%201%20recap.jpeg" alt="SEGA Mega CD Model 1 recapped board" loading="lazy">
+            </div>
+            <div class="plate__body">
+              <h3>Mega CD 1 Mainboard Overhaul</h3>
+              <p>Leaky original capacitors stripped, pads neutralised, and genuine long-life caps fitted.</p>
+            </div>
+          </article>
+
+          <article class="plate">
+            <div class="plate__bar">
+              <span>PLATE C</span>
+              <span>SEGA NOMAD // VENUS</span>
+            </div>
+            <div class="plate__img" role="button" tabindex="0"
+              data-lightbox-src="../../images/Nomad%20Board.jpeg"
+              data-lightbox-title="PLATE C — SEGA Nomad Venus Board SMD Recap"
+              data-lightbox-caption="Tightly packed surface-mount capacitors replaced cleanly across the SEGA Nomad sub-board.">
+              <img src="../../images/Nomad%20Board.jpeg" alt="SEGA Nomad Venus board recapped" loading="lazy">
+            </div>
+            <div class="plate__body">
+              <h3>Nomad Venus Sub-Board Recap</h3>
+              <p>Full SMD capacitor replacement with clean, uniform solder fillets throughout.</p>
+            </div>
+          </article>
+
+          <article class="plate">
+            <div class="plate__bar">
+              <span>PLATE D</span>
+              <span>SEGA NOMAD // DISPLAY</span>
+            </div>
+            <div class="plate__img" role="button" tabindex="0"
+              data-lightbox-src="../../images/web/nomad-screen.jpg"
+              data-lightbox-title="PLATE D — SEGA Nomad LCD Upgrade &amp; Fitment"
+              data-lightbox-caption="Recapped Nomad PCB insulated with Kapton tape and paired with a bright modern LCD screen.">
+              <img src="../../images/web/nomad-screen.jpg" alt="SEGA Nomad screen mod and Kapton insulation" loading="lazy">
+            </div>
+            <div class="plate__body">
+              <h3>Nomad Screen Upgrade &amp; Prep</h3>
+              <p>Recapped board insulated with Kapton tape and cleanly fitted with a modern LCD panel.</p>
+            </div>
+          </article>
+
+          <article class="plate">
+            <div class="plate__bar">
+              <span>PLATE E</span>
+              <span>NINTENDO 64 // RGB</span>
+            </div>
+            <div class="plate__img" role="button" tabindex="0"
+              data-lightbox-src="../../images/web/n64-rgb.jpg"
+              data-lightbox-title="PLATE E — Nintendo 64 RGB Flex-Cable Mod"
+              data-lightbox-caption="Fine-pitch RGB flex board soldered directly to the 1999 N64 video DAC for sharp RGB output.">
+              <img src="../../images/web/n64-rgb.jpg" alt="Nintendo 64 RGB flex cable mod" class="pos-n64" loading="lazy">
+            </div>
+            <div class="plate__body">
+              <h3>N64 Fine-Pitch RGB Mod</h3>
+              <p>Microscope-soldered RGB flex installation for crisp, clean RGB SCART output.</p>
+            </div>
+          </article>
+
+          <article class="plate">
+            <div class="plate__bar">
+              <span>PLATE F</span>
+              <span>MEGA CD // PWR/AUD</span>
+            </div>
+            <div class="plate__img" role="button" tabindex="0"
+              data-lightbox-src="../../images/web/megacd-power-board.jpg"
+              data-lightbox-title="PLATE F — Mega CD Power &amp; Audio Sub-Board"
+              data-lightbox-caption="Full electrolytic recap and power rail check on the Mega CD 1 power/audio daughterboard.">
+              <img src="../../images/web/megacd-power-board.jpg" alt="Mega CD power and audio sub-board recapped" loading="lazy">
+            </div>
+            <div class="plate__body">
+              <h3>Power &amp; Audio Daughterboard</h3>
+              <p>Complete audio/power board recap and blown F1 pico-fuse replacement.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Supported Systems Repair Matrix -->
+    <section id="matrix" class="sec sec--paper">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag">SECTION 02 // COMPATIBILITY INDEX</span>
+            <h2>Supported Consoles &amp; Typical Work</h2>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filter supported consoles">
+            <button type="button" class="filter-tab is-active" data-filter="all">ALL SYSTEMS</button>
+            <button type="button" class="filter-tab" data-filter="sega">SEGA</button>
+            <button type="button" class="filter-tab" data-filter="nintendo">NINTENDO</button>
+            <button type="button" class="filter-tab" data-filter="other">OTHER</button>
+          </div>
+        </div>
+
+        <div class="matrix-table" role="table" aria-label="Supported retro consoles">
+          <div class="matrix-row matrix-row--head" role="row">
+            <span role="columnheader">SYSTEM</span>
+            <span role="columnheader">CLASS</span>
+            <span role="columnheader">RECAPS, REPAIRS &amp; MODIFICATIONS</span>
+            <span role="columnheader">ACTION</span>
+          </div>
+
+          <div class="matrix-row" data-brand="sega" role="row">
+            <div class="matrix-sys" role="cell"><strong>SEGA Mega Drive (1 &amp; 2)</strong><small>SEGA</small></div>
+            <div class="matrix-class" role="cell">16-BIT</div>
+            <div class="matrix-desc" role="cell">Full board recaps, switchless 50/60Hz &amp; region mods, Triple Bypass RGB/audio, power jack &amp; regulator fixes.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="SEGA Mega Drive">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row" data-brand="sega" role="row">
+            <div class="matrix-sys" role="cell"><strong>SEGA Mega CD (1 &amp; 2)</strong><small>SEGA</small></div>
+            <div class="matrix-class" role="cell">CD ADD-ON</div>
+            <div class="matrix-desc" role="cell">SMD/electrolytic recaps, PCB leak neutralisation, socketed region-free Multi-BIOS, F1 fuse, laser &amp; belt service.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="SEGA Mega CD">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row" data-brand="sega" role="row">
+            <div class="matrix-sys" role="cell"><strong>SEGA 32X</strong><small>SEGA</small></div>
+            <div class="matrix-class" role="cell">32-BIT</div>
+            <div class="matrix-desc" role="cell">Full recap, ribbon cable servicing, video sync &amp; glitch diagnostics, power rail &amp; patch-lead troubleshooting.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="SEGA 32X">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row" data-brand="sega" role="row">
+            <div class="matrix-sys" role="cell"><strong>SEGA Nomad</strong><small>SEGA</small></div>
+            <div class="matrix-class" role="cell">HANDHELD</div>
+            <div class="matrix-desc" role="cell">Full Venus board SMD recap, modern IPS/LCD screen installs, Master System mod &amp; DC power jack repair.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="SEGA Nomad">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row" data-brand="nintendo" role="row">
+            <div class="matrix-sys" role="cell"><strong>Nintendo 64 (N64)</strong><small>NINTENDO</small></div>
+            <div class="matrix-class" role="cell">64-BIT</div>
+            <div class="matrix-desc" role="cell">Fine-pitch RGB &amp; HDMI video mod installation, board &amp; PSU recaps, cartridge slot &amp; power/reset faults.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="Nintendo 64 (N64)">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row" data-brand="nintendo" role="row">
+            <div class="matrix-sys" role="cell"><strong>Nintendo GameCube</strong><small>NINTENDO</small></div>
+            <div class="matrix-class" role="cell">128-BIT</div>
+            <div class="matrix-desc" role="cell">Optical drive board recaps (classic disc-read fix), PicoBoot / ODE installs, clock battery holders &amp; thermal pads.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="Nintendo GameCube">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row" data-brand="nintendo" role="row">
+            <div class="matrix-sys" role="cell"><strong>SNES &amp; Super Famicom</strong><small>NINTENDO</small></div>
+            <div class="matrix-class" role="cell">16-BIT</div>
+            <div class="matrix-desc" role="cell">Full capacitor replacement, 50/60Hz &amp; SuperCIC region-free mods, pico fuses, black-screen fault finding.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="SNES / Super Famicom">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row" data-brand="nintendo" role="row">
+            <div class="matrix-sys" role="cell"><strong>Nintendo NES</strong><small>NINTENDO</small></div>
+            <div class="matrix-class" role="cell">8-BIT</div>
+            <div class="matrix-desc" role="cell">72-pin connector refurbishment, blinking-light fixes, full recaps, RGB video mods &amp; power module repair.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="NES">Enquire &rarr;</a></div>
+          </div>
+
+          <div class="matrix-row matrix-row--other" data-brand="other" role="row">
+            <div class="matrix-sys" role="cell"><strong>Other Classic Hardware</strong><small>ENQUIRE</small></div>
+            <div class="matrix-class" role="cell">VARIOUS</div>
+            <div class="matrix-desc" role="cell">Master System, Game Gear, Saturn, Dreamcast, PlayStation, Game Boy &amp; vintage computers &mdash; just ask.</div>
+            <div class="matrix-act" role="cell"><a href="#jobsheet" class="ticket-link" data-console="Other Retro Console">Enquire &rarr;</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Service Procedures -->
+    <section id="procedures" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-tag">SECTION 03 // STANDARD PROCEDURES</span>
+            <h2>Core Bench Services</h2>
+          </div>
+        </div>
+
+        <div class="proc-grid">
+          <article class="proc-card">
+            <span class="proc-num">PROC. 01</span>
+            <h3>Full Console Recapping</h3>
+            <p>30-year-old electrolytics dry out and leak corrosive fluid across copper traces &mdash; especially on Mega CDs, Nomads, Game Gears &amp; GameCube drives. Old caps are removed cleanly, boards neutralised, damaged traces rebuilt, and branded replacements installed.</p>
+          </article>
+          <article class="proc-card">
+            <span class="proc-num">PROC. 02</span>
+            <h3>Schematic Fault Finding</h3>
+            <p>Dead power rails, black screens, blown F1 fuses, missing audio, or corrupted video. Faults are diagnosed methodically using schematics, an oscilloscope, and regulated bench supplies &mdash; never trial-and-error.</p>
+          </article>
+          <article class="proc-card">
+            <span class="proc-num">PROC. 03</span>
+            <h3>Precision Hardware Mods</h3>
+            <p>Region-free Multi-BIOS sockets, N64 RGB flex mods, switchless 50/60Hz installs, Nomad LCD upgrades, ODEs, and FRAM save conversions &mdash; neatly routed, insulated, and built to last.</p>
+          </article>
+          <article class="proc-card">
+            <span class="proc-num">PROC. 04</span>
+            <h3>Cleaning &amp; Soak Testing</h3>
+            <p>Ultrasonic PCB cleaning, cartridge slot servicing, optical drive belt &amp; grease renewal, fresh backup batteries, and extended soak-testing before return.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Equipment & Standards -->
+    <section id="equipment" class="sec sec--paper">
+      <div class="container equip-grid">
+        <div class="equip-copy">
+          <span class="sec-tag">SECTION 04 // THE ENGINEER &amp; BENCH</span>
+          <h2>15 Years Electronics Engineering. Proper Bench Equipment.</h2>
+          <p>
+            Vintage PCBs have fragile 30-year-old pads and fine-pitch custom chips that can&rsquo;t be replaced. Peter Lewins brings 15 years of professional electronics engineering experience and workshop-grade rework equipment in Newton Aycliffe.
+          </p>
+
+          <ul class="equip-list">
+            <li><span>01</span><div><strong>Stereo Microscope</strong> &mdash; fine-pitch IC legs, flex cables &amp; trace reconstruction</div></li>
+            <li><span>02</span><div><strong>Vacuum Desoldering &amp; Hot Air</strong> &mdash; factory chips pulled with zero lifted pads</div></li>
+            <li><span>03</span><div><strong>Oscilloscope &amp; Bench PSU</strong> &mdash; real signal tracing and current-limited power-up</div></li>
+            <li><span>04</span><div><strong>Ultrasonic Cleaning Tank</strong> &mdash; full flux &amp; leaked electrolyte neutralisation</div></li>
+            <li><span>05</span><div><strong>Branded Components Only</strong> &mdash; genuine Nichicon, Panasonic, Rubycon &amp; Sanyo parts</div></li>
+          </ul>
+        </div>
+
+        <div class="equip-plates">
+          <figure class="mini-plate mini-plate--wide">
+            <div class="mini-plate__img mini-plate__img--wide" role="button" tabindex="0"
+              data-lightbox-src="../../images/web/megacd-desolder.jpg"
+              data-lightbox-title="Vacuum Desoldering — Zero Lifted Pads"
+              data-lightbox-caption="Factory Mega CD BIOS cleanly vacuum-desoldered with every through-hole pad intact.">
+              <img src="../../images/web/megacd-desolder.jpg" alt="Cleanly desoldered Mega CD PCB" loading="lazy">
+            </div>
+            <figcaption><span>FIG 4.1</span> Clean vacuum desoldering &mdash; every factory pad left intact.</figcaption>
+          </figure>
+
+          <div class="equip-pair">
+            <figure class="mini-plate">
+              <div class="mini-plate__img mini-plate__img--tall" role="button" tabindex="0"
+                data-lightbox-src="../../images/recap_2.jpeg"
+                data-lightbox-title="Microscope SMD Precision (50p Coin Scale)"
+                data-lightbox-caption="Freshly soldered SMD components next to a British 50p coin for scale.">
+                <img src="../../images/recap_2.jpeg" alt="50p coin next to SMD capacitors" class="pos-50p" loading="lazy">
+              </div>
+              <figcaption><span>FIG 4.2</span> 50p coin scale &mdash; microscope SMD work.</figcaption>
+            </figure>
+
+            <figure class="mini-plate">
+              <div class="mini-plate__img mini-plate__img--tall" role="button" tabindex="0"
+                data-lightbox-src="../../images/recap_6.jpeg"
+                data-lightbox-title="Mega CD F1 Pico-Fuse Replacement"
+                data-lightbox-caption="Fresh F1 pico-fuse fitted on a SEGA Mega CD power rail.">
+                <img src="../../images/recap_6.jpeg" alt="Replaced F1 pico-fuse on Mega CD board" class="pos-fuse" loading="lazy">
+              </div>
+              <figcaption><span>FIG 4.3</span> F1 pico-fuse &amp; power rail fix.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Workshop Job Sheet / Contact -->
+    <section id="jobsheet" class="sec">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="sec-tag">SECTION 05 // DIRECT CONTACT</span>
+          <h2>Book a Console In or Ask for Advice</h2>
+          <p>
+            No call centres or ticket queues &mdash; you deal directly with Peter. Send an email or Facebook message with your console model and what it&rsquo;s doing.
+          </p>
+
+          <div class="direct-box">
+            <div class="direct-row">
+              <span>EMAIL</span>
+              <a href="mailto:plewins2487@live.co.uk">plewins2487@live.co.uk</a>
+              <button type="button" class="copy-btn" data-copy="plewins2487@live.co.uk">COPY</button>
+            </div>
+            <div class="direct-row">
+              <span>FACEBOOK</span>
+              <a href="https://www.facebook.com/SpeedDemon2487" target="_blank" rel="noopener noreferrer">facebook.com/SpeedDemon2487</a>
+              <a class="direct-ext" href="https://www.facebook.com/SpeedDemon2487" target="_blank" rel="noopener noreferrer">OPEN &nearr;</a>
+            </div>
+            <div class="direct-row">
+              <span>WORKSHOP</span>
+              <strong>Newton Aycliffe, County Durham (DL5) &middot; UK Postal Repairs</strong>
+            </div>
+          </div>
+
+          <ol class="manual-steps">
+            <li><strong>01. Message Peter</strong> &mdash; describe the console, fault, or mod you&rsquo;re after.</li>
+            <li><strong>02. Drop-Off or Post</strong> &mdash; local hand-over in Newton Aycliffe or tracked UK parcel.</li>
+            <li><strong>03. Repaired &amp; Soak-Tested</strong> &mdash; work agreed upfront, completed cleanly, tested thoroughly.</li>
+          </ol>
+        </div>
+
+        <!-- Repair Ticket / Job Sheet Form -->
+        <div class="ticket">
+          <div class="ticket__head">
+            <span>WORKSHOP ENQUIRY SHEET // FORM PL-01</span>
+            <span>NO OBLIGATION</span>
+          </div>
+
+          <form id="enquiry-form" class="ticket__form">
+            <div class="t-field">
+              <label for="console-select">01. CONSOLE MODEL</label>
+              <select id="console-select" name="console">
+                <option value="SEGA Mega Drive">SEGA Mega Drive</option>
+                <option value="SEGA Mega CD">SEGA Mega CD</option>
+                <option value="SEGA 32X">SEGA 32X</option>
+                <option value="SEGA Nomad">SEGA Nomad</option>
+                <option value="Nintendo 64 (N64)">Nintendo 64 (N64)</option>
+                <option value="Nintendo GameCube">Nintendo GameCube</option>
+                <option value="SNES / Super Famicom">SNES / Super Famicom</option>
+                <option value="NES">NES</option>
+                <option value="Other Retro Console">Other Retro Console</option>
+              </select>
+            </div>
+
+            <div class="t-row">
+              <div class="t-field">
+                <label for="service-select">02. WORK REQUIRED</label>
+                <select id="service-select" name="service">
+                  <option value="Repair / Fault Finding">Repair / Fault Finding</option>
+                  <option value="Full Capacitor Recap">Full Capacitor Recap</option>
+                  <option value="Mod Installation (BIOS / RGB / LCD / 50-60Hz)">Mod Installation</option>
+                  <option value="General Service &amp; Cleaning">General Service &amp; Cleaning</option>
+                  <option value="Not sure — need advice">Not sure &mdash; need advice</option>
+                </select>
+              </div>
+              <div class="t-field">
+                <label for="delivery-select">03. HANDOVER</label>
+                <select id="delivery-select" name="delivery">
+                  <option value="Local drop-off (Newton Aycliffe area)">Local Drop-Off (DL5)</option>
+                  <option value="UK Postal repair">UK Tracked Post</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="t-field">
+              <label for="notes-input">04. FAULT SYMPTOMS / MOD NOTES (OPTIONAL)</label>
+              <textarea id="notes-input" rows="3" placeholder="e.g. Mega CD 1 dead power rail, or looking for a full recap + region-free BIOS..."></textarea>
+            </div>
+
+            <div class="ticket__actions">
+              <button type="submit" class="btn btn--ink">Open Pre-Filled Email</button>
+              <button type="button" id="copy-enquiry-btn" class="btn btn--outline">Copy for Facebook</button>
+            </div>
+            <p id="enquiry-feedback" class="ticket__feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="manual-footer">
+    <div class="container manual-footer__inner">
+      <span>PETER LEWINS &middot; RETRO CONSOLE REPAIR, RECAPS &amp; MODS &middot; NEWTON AYCLIFFE, UK</span>
+      <div class="manual-footer__links">
+        <a href="mailto:plewins2487@live.co.uk">plewins2487@live.co.uk</a>
+        <a href="https://www.facebook.com/SpeedDemon2487" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="#top">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous">&lsaquo;</button>
+    <div class="lightbox__stage">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox__meta">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next">&rsaquo;</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="../switcher.js" data-current="service-manual"></script>
+</body>
+</html>

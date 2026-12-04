@@ -1,0 +1,894 @@
+/* ==========================================================================
+   Prototype 03 — 90s Console Box-Art & UK Gaming Mag
+   PAL Mega Drive grid banner, crisp hard-shadow cards, authentic 16-bit accents
+   ========================================================================== */
+
+:root {
+  --ink: #11141c;
+  --ink-soft: #474f5e;
+  --navy: #121726;
+  --bg: #f1f2f6;
+  --white: #ffffff;
+
+  --sega-blue: #0055b8;
+  --sega-blue-dark: #003f8a;
+  --nintendo-red: #d62828;
+  --snes-yellow: #f2be22;
+  --snes-green: #0d8a6a;
+
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --container: 1160px;
+  --shadow: 4px 4px 0 #11141c;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; image-orientation: from-image; }
+a { color: var(--sega-blue); text-decoration: none; }
+a:hover { color: var(--sega-blue-dark); }
+
+h1, h2, h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.25rem, 4.4vw, 3.45rem); font-weight: 800; font-style: italic; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 800; }
+h3 { font-size: 1.12rem; font-weight: 800; }
+p { margin: 0 0 1rem; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* 4-colour PAL retro stripe */
+.pal-stripe {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 5px;
+}
+.s-blue { background: var(--sega-blue); }
+.s-red { background: var(--nintendo-red); }
+.s-yellow { background: var(--snes-yellow); }
+.s-green { background: var(--snes-green); }
+
+/* Header */
+.r-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--white);
+  border-bottom: 2px solid var(--ink);
+}
+
+.r-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 1rem;
+}
+
+.r-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+}
+
+.r-brand__cart {
+  padding: 0.35rem 0.55rem;
+  background: var(--sega-blue);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 0.85rem;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.r-brand__text strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.12rem;
+  line-height: 1.05;
+}
+
+.r-brand__text small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.r-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.r-nav a {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.r-nav a:hover { color: var(--sega-blue); }
+
+.r-nav__btn {
+  padding: 0.5rem 1rem;
+  background: var(--snes-yellow);
+  color: var(--ink) !important;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 700 !important;
+}
+
+.r-nav__btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav-toggle {
+  display: none;
+  padding: 0.42rem 0.75rem;
+  background: var(--snes-yellow);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Buttons & Tags */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.82rem 1.35rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn--blue { background: var(--sega-blue); color: #ffffff; }
+.btn--blue:hover { color: #ffffff; }
+.btn--red { background: var(--nintendo-red); color: #ffffff; }
+.btn--red:hover { color: #ffffff; }
+.btn--white { background: var(--white); color: var(--ink); }
+.btn--white:hover { color: var(--ink); }
+.btn--sm { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+
+.r-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--ink);
+  text-transform: uppercase;
+}
+
+.r-tag--blue { background: var(--sega-blue); color: #ffffff; }
+.r-tag--red { background: var(--nintendo-red); color: #ffffff; }
+.r-tag--yellow { background: var(--snes-yellow); color: var(--ink); }
+
+/* Hero — Authentic PAL Mega Drive box-art grid backdrop */
+.r-hero {
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px) 0 0 / 38px 38px,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px) 0 0 / 38px 38px,
+    var(--navy);
+  color: #ffffff;
+  padding: 3.75rem 0 4.25rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+.r-hero__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.r-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.r-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border: 2px solid var(--ink);
+}
+
+.r-badge--yellow { background: var(--snes-yellow); color: var(--ink); box-shadow: 3px 3px 0 #000; }
+.r-badge--dark { background: #1e263b; color: #dbe5f7; border-color: rgba(255,255,255,0.22); }
+
+.r-hero h1 { color: #ffffff; }
+.r-hero .hl { color: var(--snes-yellow); }
+
+.r-hero__lead {
+  color: #c7d1e4;
+  font-size: 1.04rem;
+  max-width: 48ch;
+  margin-bottom: 1.6rem;
+}
+
+.r-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+}
+
+.r-hero__email {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.r-hero__email span { color: #96a4bf; font-size: 0.72rem; }
+.r-hero__email code { color: #ffffff; font-weight: 600; }
+
+.copy-pill {
+  padding: 0.22rem 0.55rem;
+  background: var(--snes-yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hero Photo Card */
+.r-hero-card {
+  background: var(--white);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 7px 7px 0 #000000;
+}
+
+.r-hero-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 2px solid var(--ink);
+  background: #f8f9fc;
+}
+
+.r-hero-card__zoom {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+
+.r-hero-card__frame {
+  aspect-ratio: 16 / 10;
+  background: #0d1018;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-bottom: 2px solid var(--ink);
+}
+
+.r-hero-card__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.r-hero-card__frame:hover img { transform: scale(1.03); }
+
+.r-hero-card__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.65rem;
+  background: #eceef5;
+}
+
+.r-thumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.r-thumb img {
+  width: 44px;
+  height: 32px;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.r-thumb.is-active {
+  background: var(--snes-yellow);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Stat Strip */
+.stat-strip {
+  background: var(--white);
+  border-bottom: 2px solid var(--ink);
+}
+
+.stat-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-strip__grid > div {
+  padding: 1.1rem 1rem;
+  border-right: 1.5px solid #d9dce6;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-strip__grid > div:last-child { border-right: 0; }
+
+.stat-strip__grid strong {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--sega-blue);
+}
+
+.stat-strip__grid span {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+/* Sections */
+.r-sec { padding: 4rem 0; }
+.r-sec--alt { background: var(--white); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.r-sec--dark {
+  background: var(--navy);
+  color: #ffffff;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.r-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.r-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--nintendo-red);
+  margin-bottom: 0.35rem;
+}
+
+.r-kicker--yellow { color: var(--snes-yellow); }
+.r-sub { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* Lead Magazine Feature */
+.lead-feature {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.75rem;
+}
+
+.lead-feature__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0d1018;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-right: 2px solid var(--ink);
+}
+
+.lead-feature__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.lead-feature__media:hover img { transform: scale(1.03); }
+
+.mag-stamp {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--snes-yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.lead-feature__body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.lead-feature__body .r-tag { align-self: flex-start; }
+.lead-feature__body h3 { font-size: 1.45rem; margin: 0; }
+.lead-feature__body p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+.lead-feature__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.lead-feature__chips span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+}
+
+/* Magazine Gallery Grid */
+.mag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.mag-card {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mag-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.mag-card__img {
+  aspect-ratio: 16 / 10;
+  background: #0d1018;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-bottom: 2px solid var(--ink);
+}
+
+.mag-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.mag-card:hover .mag-card__img img { transform: scale(1.035); }
+.pos-n64 { object-position: 18% center !important; }
+.pos-50p { object-position: center 78% !important; }
+.pos-fuse { object-position: center 40% !important; }
+
+.mag-card__body {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mag-card__body .r-tag { align-self: flex-start; }
+.mag-card__body h3 { margin: 0.1rem 0 0; font-size: 1.06rem; }
+.mag-card__body p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+/* Cartridge System Cards */
+.r-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.r-filter {
+  padding: 0.45rem 0.9rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.r-filter.is-active {
+  background: var(--sega-blue);
+  color: #ffffff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.cart-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.cart-card {
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-card.is-hidden { display: none; }
+.cart-card--other { grid-column: 1 / -1; }
+
+.cart-card__top {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 2px solid var(--ink);
+}
+
+.cart-card--sega .cart-card__top { background: var(--sega-blue); }
+.cart-card--nintendo .cart-card__top { background: var(--nintendo-red); }
+.cart-card--other .cart-card__top { background: var(--snes-yellow); color: var(--ink); }
+
+.cart-card__body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cart-card__body p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.9rem;
+  flex: 1;
+}
+
+.cart-link {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--sega-blue);
+}
+
+/* Services */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.svc-card {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.svc-num {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  background: var(--snes-yellow);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.svc-card p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+
+/* About Pete Dark Section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about-copy h2 { color: #ffffff; }
+.about-copy p { color: #c7d1e4; }
+.about-copy strong { color: #ffffff; }
+
+.about-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.about-list li {
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 4px solid var(--snes-yellow);
+  font-size: 0.93rem;
+  color: #e9eef8;
+}
+
+.about-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.proof-card {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 #000000;
+}
+
+.proof-card__img {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-bottom: 2px solid var(--ink);
+}
+
+.proof-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.proof-card:hover img { transform: scale(1.03); }
+
+.proof-card figcaption {
+  padding: 0.7rem 0.85rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+/* Contact */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.contact-left > p { color: var(--ink-soft); }
+
+.c-cards { display: grid; gap: 1rem; margin-top: 1.4rem; }
+
+.c-card {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+}
+
+.c-card small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.c-card__val {
+  display: block;
+  margin: 0.25rem 0 0.85rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.c-card__row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Form Box */
+.r-form-box {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.r-form-box__head {
+  padding: 0.75rem 1.2rem;
+  background: var(--sega-blue);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--ink);
+}
+
+.r-form {
+  padding: 1.35rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.r-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.r-field { display: grid; gap: 0.35rem; }
+
+.r-field label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.r-field select, .r-field textarea {
+  width: 100%;
+  padding: 0.68rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.r-form__btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.r-feedback {
+  margin: 0;
+  min-height: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sega-blue);
+}
+
+/* Footer */
+.r-footer {
+  background: var(--navy);
+  color: #cbd5e8;
+}
+
+.r-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.75rem 1.25rem 5.5rem;
+  font-size: 0.88rem;
+}
+
+.r-footer__inner p { margin: 0; }
+.r-footer__inner strong { color: #ffffff; }
+.r-footer__links { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; }
+.r-footer__links a { color: var(--snes-yellow); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 16, 26, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.lightbox.is-open { display: flex; }
+.lightbox__stage { max-width: 1060px; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.lightbox__stage img { max-width: min(90vw, 1020px); max-height: 76vh; border: 3px solid var(--white); }
+.lightbox__meta { text-align: center; color: #ffffff; max-width: 68ch; }
+.lightbox__meta p { margin: 0; color: #c7d1e4; font-size: 0.9rem; }
+.lightbox__close, .lightbox__nav {
+  position: fixed;
+  background: var(--snes-yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox__close { top: 1.25rem; right: 1.25rem; width: 44px; height: 44px; font-size: 1.5rem; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); width: 44px; height: 54px; font-size: 1.9rem; }
+.lightbox__nav--prev { left: 1.25rem; }
+.lightbox__nav--next { right: 1.25rem; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cart-grid { grid-template-columns: repeat(2, 1fr); }
+  .mag-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .r-hero__grid, .lead-feature, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+  .lead-feature__media { border-right: 0; border-bottom: 2px solid var(--ink); }
+  .stat-strip__grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-strip__grid > div { border-bottom: 1.5px solid #d9dce6; }
+}
+
+@media (max-width: 680px) {
+  .nav-toggle { display: inline-flex; }
+  .r-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 2px solid var(--ink);
+    padding: 1rem 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .r-nav.is-open { display: flex; }
+  .mag-grid, .cart-grid, .svc-grid, .about-photos, .r-field-row { grid-template-columns: 1fr; }
+  .r-hero-card__thumbs { grid-template-columns: 1fr; }
+}
